@@ -1,0 +1,12 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "问象 · 六爻易经卦室",
+    "navigationBarBackgroundColor": "#f4eddf",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#eae6db"
+  },
+  "lazyCodeLoading": "requiredComponents"
+}

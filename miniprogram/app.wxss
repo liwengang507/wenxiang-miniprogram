@@ -1,0 +1,3 @@
+page{background:#eae6db;color:#343d36;font-family:"PingFang SC",sans-serif;font-size:28rpx}
+button{font-size:26rpx;color:#343d36;background:#f4eddf;border-radius:12rpx}
+button::after{border-color:#c8bea6}
