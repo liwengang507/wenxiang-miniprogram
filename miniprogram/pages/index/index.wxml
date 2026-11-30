@@ -1,24 +1,25 @@
-<image class="landscape" src="/assets/ink-landscape.jpg" mode="aspectFill"></image>
-<view class="room {{stage === 'cast' ? 'casting-room' : ''}}">
-  <view class="heading"><text class="seal">问象</text><text>山水之间 · 六爻卦室</text><text class="edition">卷 壹</text></view>
-  <view class="journey"><text class="{{stage === 'ask' ? 'current' : ''}}">问事</text><text>·</text><text class="{{stage === 'ritual' ? 'current' : ''}}">静心</text><text>·</text><text class="{{stage === 'cast' ? 'current' : ''}}">六爻</text><text>·</text><text class="{{stage === 'reading' ? 'current' : ''}}">解卦与追问</text></view>
+<view class="ambient"><view class="ambient-orbit"></view></view>
+<view class="room stage-{{stage}} {{stage === 'cast' ? 'casting-room' : ''}}">
+  <view class="heading"><view class="brand"><text class="brand-mark">象</text><view><text class="brand-name">问象</text><text class="brand-caption">一问，观其变。</text></view></view><text class="edition">六爻 · 问事</text></view>
+  <view class="journey"><text class="{{stage === 'ask' ? 'current' : ''}}">01 问事</text><text class="{{stage === 'ritual' ? 'current' : ''}}">02 静心</text><text class="{{stage === 'cast' ? 'current' : ''}}">03 起爻</text><text class="{{stage === 'reading' ? 'current' : ''}}">04 观象</text></view>
   <view wx:if="{{stage === 'ask'}}" class="conversation-sheet">
-    <view class="intake-progress">一 · 选所问　 /　 二 · 说近况　 /　 三 · 定心意</view>
+    <view class="intake-progress">{{intakeStep === 0 ? '选择方向' : intakeStep === 1 ? '补充事情' : '确认所问'}}　 {{intakeStep + 1}} / 3</view>
     <view wx:if="{{intakeStep === 0}}">
-      <view class="intro"><text class="eyebrow">先 识 来 意　·　再 听 心 声</text><text class="title">心有所问，卦有所观。</text></view>
-      <view class="bubble assistant">问宅居，察形与气；问情缘，观应与变；问前程，辨时与位。请择此番所问，再将心事落于笺上。</view>
-      <view class="topic-grid"><button wx:for="{{topics}}" wx:key="id" data-id="{{item.id}}" bindtap="chooseTopic" class="topic-card {{topic.id === item.id ? 'topic-selected' : ''}}"><text class="topic-name">{{item.name}}</text><text class="topic-caption">{{item.caption}}</text></button></view>
-      <view class="service-promise"><text>一事一笺 · 循象明意</text><view>说清你的处境，得到一份有依据、有取舍、有下一步的解读。</view><view class="promise-meta">六爻成象　 /　 细解此问　 /　 三轮追问</view></view><view class="scope-note">问象仅讨论家居风水、日常事情、情感关系、工作学业等常规主题，以易经文化提供思考参考，不保证预测结果。疾病诊断、法律裁决、投资买卖和博彩预测不在本服务范围。</view>
-      <button class="primary" bindtap="nextIntake">择「{{topic.name}}」· 落笔问卦</button>
+      <view class="home-hero"><view class="hero-copy"><text class="eyebrow">留一刻，听见自己</text><text class="hero-title">心事有回响，<text>进退有方向。</text></text><text class="hero-description">从眼前的一件事开始，
+循六爻，理清其中的变化。</text></view><view class="moon-art"><view class="moon-orbit orbit-two"></view><view class="moon-orbit"></view><view class="moon"></view><text class="moon-star">✦</text></view></view><view class="section-heading"><text>此刻，想问什么</text><text class="section-meta">择一事 · 慢慢说</text></view>
+      
+      <view class="topic-grid"><button wx:for="{{topics}}" wx:key="id" data-id="{{item.id}}" bindtap="chooseTopic" class="topic-card {{topic.id === item.id ? 'topic-selected' : ''}}"><text class="topic-symbol">{{index === 0 ? '◈' : index === 1 ? '◎' : index === 2 ? '↗' : '⌂'}}</text><view class="topic-copy"><text class="topic-name">{{item.name}}</text><text class="topic-caption">{{item.caption}}</text></view><text class="topic-arrow">{{topic.id === item.id ? '✓' : '↗'}}</text></button></view>
+      <view class="service-promise"><view><text class="promise-number">01</text><text>说清处境</text></view><view><text class="promise-number">02</text><text>六爻成象</text></view><view><text class="promise-number">03</text><text>解读与追问</text></view></view><view class="scope-note">问象仅讨论家居风水、日常事情、情感关系、工作学业等常规主题，以易经文化提供思考参考，不保证预测结果。疾病诊断、法律裁决、投资买卖和博彩预测不在本服务范围。</view>
+      <button class="primary" bindtap="nextIntake">从{{topic.name}}开始　 →</button>
     </view>
     <view wx:elif="{{intakeStep === 1}}">
-      <view class="intro"><text class="eyebrow">听 你 说 近 况　·　让 这 一 问 更 清 晰</text><text class="title">先说说，眼前的事。</text></view>
+      <view class="intro"><text class="eyebrow">先说事情，再观卦象</text><text class="title">把这一问，说清楚。</text></view>
       <view class="bubble assistant">{{topic.hint}}<text class="guide-extra">背景能帮助解读贴近你的处境；不想说的部分，可以留空。</text></view>
       <view class="field-label">最想问的一件事 <text>必填</text></view>
       <textarea class="question-input" maxlength="1000" value="{{questionDraft}}" bindinput="inputQuestion" placeholder="{{topic.example}}" auto-height="{{true}}" />
       <view class="field-label">{{topic.contextLabel}} <text>选填</text></view>
       <input class="context-input" maxlength="100" value="{{situation}}" data-field="situation" bindinput="intakeInput" placeholder="{{topic.contextHint}}" />
-      <view class="field-label">谁想问这件事？ <text>选填</text></view><input class="context-input" value="{{subject}}" data-field="subject" bindinput="intakeInput" maxlength="100" placeholder="自己；或父亲关切孩子，家人仅帮忙操作等" /><view class="field-label">最想得到什么答案？ <text>选填</text></view><input class="context-input" value="{{target}}" data-field="target" bindinput="intakeInput" maxlength="200" placeholder="如：能否签约、如何沟通、床怎样安置" /><view class="field-label">事情进展与期限 <text>选填</text></view><input class="context-input" value="{{phase}}" data-field="phase" bindinput="intakeInput" maxlength="100" placeholder="如：已经面试，正在等结果" /><input class="context-input deadline-input" value="{{deadline}}" data-field="deadline" bindinput="intakeInput" maxlength="100" placeholder="如：本周要决定；没有期限可以留空" /><view class="field-label">愿意再说一点背景吗？ <text>选填</text></view>
+      <view class="form-group"><view class="group-heading">所问与目标</view><view class="field-label">谁想问这件事？ <text>选填</text></view><input class="context-input" value="{{subject}}" data-field="subject" bindinput="intakeInput" maxlength="100" placeholder="自己；或父亲关切孩子，家人仅帮忙操作等" /><view class="field-label">最想得到什么答案？ <text>选填</text></view><input class="context-input" value="{{target}}" data-field="target" bindinput="intakeInput" maxlength="200" placeholder="如：能否签约、如何沟通、床怎样安置" /><view class="field-label">事情进展与期限 <text>选填</text></view><input class="context-input" value="{{phase}}" data-field="phase" bindinput="intakeInput" maxlength="100" placeholder="如：已经面试，正在等结果" /><input class="context-input deadline-input" value="{{deadline}}" data-field="deadline" bindinput="intakeInput" maxlength="100" placeholder="如：本周要决定；没有期限可以留空" /></view><view class="field-label">愿意再说一点背景吗？ <text>选填</text></view>
       <textarea class="question-input context-background" maxlength="1000" value="{{background}}" data-field="background" bindinput="intakeInput" placeholder="最近发生了什么？你试过哪些办法？最在意或担心的是什么？" auto-height="{{true}}" />
       <button class="source-toggle" bindtap="toggleProfile">{{showProfile ? '收起补充信息 −' : '补充称呼等信息（可跳过）＋'}}</button>
       <view wx:if="{{showProfile}}">
@@ -30,7 +31,7 @@
       <button class="quiet" bindtap="previousIntake">返回选择方向</button>
     </view>
     <view wx:else>
-      <view class="intro"><text class="eyebrow">一 事 一 问　·　心 意 渐 明</text><text class="title">这便是，此番所问。</text></view>
+      <view class="intro"><text class="eyebrow">确认此问</text><text class="title">就问这件事。</text></view>
       <view wx:if="{{subject || target || phase || deadline}}" class="question-brief"><text>此问提要</text><view wx:if="{{subject}}">所问主体：{{subject}}</view><view wx:if="{{target}}">核心目标：{{target}}</view><view wx:if="{{phase}}">事情阶段：{{phase}}</view><view wx:if="{{deadline}}">关注期限：{{deadline}}</view></view><view class="review-topic">{{topic.name}}{{nickname ? ' · ' + nickname : ''}}</view>
       <view class="bubble user">{{questionDraft}}</view>
       <view wx:if="{{situation}}" class="review-context">{{topic.contextLabel}}：{{situation}}</view>
@@ -43,16 +44,16 @@
     </view>
   </view>
   <view wx:if="{{stage === 'ritual'}}" class="conversation-sheet">
-    <view class="intro"><text class="eyebrow">一 问 已 落　·　静 候 心 定</text><text class="title">且将心事，付山水。</text></view>
+    <view class="ritual-emblem"><text>静</text><view></view></view><view class="intro"><text class="eyebrow">所问已明 · 此刻归心</text><text class="title">静一刻，待象生。</text></view>
     <view wx:for="{{ritualMessages}}" wx:key="index" class="bubble {{item.role}}">{{item.text}}</view>
     <button class="primary" bindtap="advanceRitual">{{ritualStep === 0 ? '敛念 · 只问此事' : ritualStep === 1 ? '明意 · 所问已定' : '起爻 · 六爻成象'}}</button>
     <button class="quiet" bindtap="editQuestion">修改所问之事</button>
   </view>
   <view wx:if="{{stage === 'cast'}}">
-    <view class="question-summary">此番所问 · {{question}}</view>
-    <view class="intro cast-intro"><text class="eyebrow">拨 云 见 山　·　随 心 定 象</text><text class="title">一念起，山水应。</text><text class="subtitle">转一轮烟岚，留六笔心意。</text></view>
+    <view class="question-summary">所问 / {{question}}</view>
+    <view class="intro cast-intro"><text class="eyebrow">由下而上 · 一爻一念</text><text class="title">六次落定，成此一卦。</text><text class="subtitle">轻触仪盘或按下按钮，定住当前一爻。</text></view>
     <view class="instrument">
-    <view class="disc-caption"><text>天 心</text><text>六爻仪 · {{lockedCount}} / 6</text></view>
+    <view class="disc-caption"><text>六爻仪</text><text>已定 {{lockedCount}} / 6</text></view>
     <canvas type="2d" id="disc" class="disc" style="height:{{canvasSize}}px" disable-scroll="{{true}}" bindtap="tapDisc" bindtouchstart="touchStart" catchtouchmove="touchMove" bindtouchend="touchEnd" bindtouchcancel="touchEnd"></canvas>
     <view wx:if="{{stamp}}" class="stamp">{{stamp}}<text>落 定</text></view>
     </view>
@@ -79,21 +80,21 @@
     <view class="note">轻拨可转，松手徐行；点盘可定，六爻成象。<text class="note-extra">转动时点击盘面或「定住此爻」。自动模式也可提前定住。</text></view>
   </view>
   <view wx:if="{{stage === 'reading'}}" class="reading">
-    <view class="question-summary">此番所问 · {{question}}</view>
-    <view class="result-title">{{original.name}}卦</view><view class="hint">{{method}} · {{original.theme}}</view>
+    <view class="question-summary">所问 / {{question}}</view>
+    <view class="report-kicker">此问 · 卦象报告</view><view class="result-title">{{original.name}}<text class="result-suffix">卦</text></view><view class="hint">{{method}} · {{original.theme}}</view>
     <view class="compare">
       <view><text>本卦 · {{original.name}}</text><view wx:for="{{originalLines}}" wx:key="index" class="hexline {{item.moving ? 'moving' : ''}}"><view></view><view class="{{item.yin ? 'gap' : 'solid'}}"></view><view></view></view></view>
       <text>之</text>
       <view><text>变卦 · {{changed.name}}</text><view wx:for="{{changedLines}}" wx:key="index" class="hexline"><view></view><view class="{{item.yin ? 'gap' : 'solid'}}"></view><view></view></view></view>
     </view>
-    <view class="section-title">解此一问</view>
+    <view class="section-title">01 / 解读此问</view>
     <view wx:if="{{replyBusy && !readingText}}" class="paragraph thinking">正在结合所问之事，展开卦意……</view>
     <view wx:if="{{!readingText && replyError}}" class="service-note">{{replyError}}<button bindtap="requestReading" disabled="{{replyBusy}}">重试解读</button></view>
     <view wx:if="{{readingText}}" class="reading-sections">
       <block wx:if="{{readingBody}}"><view class="section-kicker">卦象析意</view>
       <view class="paragraph answer-text">{{readingBody}}</view></block>
       <view wx:if="{{readingAdvice || readingDo || readingAvoid}}" class="advice-panel"><view class="section-kicker">宜忌指引</view><view wx:if="{{readingDo}}" class="advice-do"><text class="advice-badge">宜</text><view class="answer-text">{{readingDo}}</view></view><view wx:if="{{readingAvoid}}" class="advice-avoid"><text class="advice-badge">忌</text><view class="answer-text">{{readingAvoid}}</view></view><view wx:if="{{readingAdvice}}" class="paragraph answer-text">{{readingAdvice}}</view></view>
-      <view wx:if="{{readingClosing}}" class="closing-panel"><text class="closing-seal">断</text><view class="closing-label">一语断意</view><view class="closing-text">{{readingClosing}}</view></view>
+      <view wx:if="{{readingClosing}}" class="closing-panel"><text class="closing-seal">断</text><view class="closing-label">此问落款</view><view class="closing-text">{{readingClosing}}</view></view>
     </view>
     <button class="source-toggle" bindtap="toggleClassics">{{showClassics ? '收起卦意参考与原典 −' : '展开卦意参考与原典 ＋'}}</button>
     <view wx:if="{{showClassics}}">
@@ -103,9 +104,9 @@
     <view class="section-title">六爻原文</view>
     <view wx:for="{{original.lines}}" wx:key="*this" class="paragraph classic">{{item}}</view>
     </view>
-    <view class="section-title">循此一问 · 再谈几句</view>
+    <view class="section-title">02 / 沿此问，继续聊</view>
     <view class="note">沿用原问题、背景与本次卦象，可继续追问 {{maxFollowups - followupCount}} 次。</view>
-    <block wx:for="{{messages}}" wx:key="index"><view wx:if="{{index > 0}}" class="bubble {{item.role}}"><block wx:if="{{item.sections}}"><view>{{item.sections.body}}</view><view wx:if="{{item.sections.advice || item.sections.do || item.sections.avoid}}" class="followup-advice"><view class="section-kicker">宜忌指引</view><view wx:if="{{item.sections.do}}" class="advice-do"><text class="advice-badge">宜</text><view>{{item.sections.do}}</view></view><view wx:if="{{item.sections.avoid}}" class="advice-avoid"><text class="advice-badge">忌</text><view>{{item.sections.avoid}}</view></view><view wx:if="{{item.sections.advice}}">{{item.sections.advice}}</view></view><view wx:if="{{item.sections.closing}}" class="closing-panel"><view class="closing-label">一语断意</view><view class="closing-text">{{item.sections.closing}}</view></view></block><block wx:else>{{item.text}}</block></view></block>
+    <block wx:for="{{messages}}" wx:key="index"><view wx:if="{{index > 0}}" class="bubble {{item.role}}"><block wx:if="{{item.sections}}"><view>{{item.sections.body}}</view><view wx:if="{{item.sections.advice || item.sections.do || item.sections.avoid}}" class="followup-advice"><view class="section-kicker">宜忌指引</view><view wx:if="{{item.sections.do}}" class="advice-do"><text class="advice-badge">宜</text><view>{{item.sections.do}}</view></view><view wx:if="{{item.sections.avoid}}" class="advice-avoid"><text class="advice-badge">忌</text><view>{{item.sections.avoid}}</view></view><view wx:if="{{item.sections.advice}}">{{item.sections.advice}}</view></view><view wx:if="{{item.sections.closing}}" class="closing-panel"><view class="closing-label">此问落款</view><view class="closing-text">{{item.sections.closing}}</view></view></block><block wx:else>{{item.text}}</block></view></block>
     <view wx:if="{{replyBusy && readingText}}" class="hint">正在回应你的追问……</view>
     <view wx:if="{{readingText && replyError}}" class="service-note">{{replyError}}</view>
     <textarea wx:if="{{followupCount < maxFollowups}}" class="question-input" value="{{followupDraft}}" bindinput="inputFollowup" maxlength="1000" auto-height="{{true}}" placeholder="还想进一步了解什么？" disabled="{{replyBusy || !readingText}}" />

@@ -1,6 +1,6 @@
 # 问象
 
-原生微信小程序，采用山水、宣纸、黛墨与淡金视觉。流程为选题、说明处境与目标、静心、六次取爻、解读与三轮同题追问。
+原生微信小程序，采用深靛夜色、月相、暖铜线条与分层卡片视觉。流程为选题、说明处境与目标、静心、六次取爻、解读与三轮同题追问。
 
 在微信开发者工具中导入本目录，使用根目录 project.config.json。小程序源码位于 miniprogram，云函数位于 cloudfunctions/conversation。
 
@@ -23,3 +23,13 @@
 - https://github.com/shetengteng/tt-qimen ：MIT，国风 Web 主题与交互参考；其浏览器直连模型架构未采用。
 
 本轮未复制以上项目代码或图片。
+
+## 界面预览
+
+全新夜观天象主题：深靛背景、月相、暖铜色、列表式主题入口与分组表单。以下为当前WXML/WXSS生成的浏览器排版预览，解读使用示例，轮盘为静态展示，微信真机效果另行验证。
+
+![首页](docs/ui/home.png)
+
+![解读](docs/ui/reading.png)
+
+设计参考：[TDesign小程序](https://github.com/Tencent/tdesign-miniprogram)、[WeUI](https://github.com/Tencent/weui-wxss)。参考控件与表单组织，未引入其代码或图片。

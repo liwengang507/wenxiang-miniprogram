@@ -3,10 +3,10 @@
     "pages/index/index"
   ],
   "window": {
-    "navigationBarTitleText": "问象 · 六爻易经卦室",
-    "navigationBarBackgroundColor": "#f4eddf",
-    "navigationBarTextStyle": "black",
-    "backgroundColor": "#eae6db"
+    "navigationBarTitleText": "问象",
+    "navigationBarBackgroundColor": "#101725",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#101725"
   },
   "lazyCodeLoading": "requiredComponents"
 }
